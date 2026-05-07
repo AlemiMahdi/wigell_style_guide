@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wigell Styleguide</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="mobile.css" media="(max-width: 768px)" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <button class="nav-toggle" id="navToggle" aria-label="Öppna meny">&#9776;</button>
+
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <span class="logo-text">Wigell<span class="logo-accent"></span></span>
+      <span class="logo-text">Koncenen<span class="logo-accent"></span></span>
+      <span class="logo-sub">Styleguide</span>
+    </div>
+
+    <ul class="nav-list">
+      <li><a href="#typografi" class="nav-link active">Typografi</a></li>
+      <li><a href="#farger" class="nav-link">Färgschema</a></li>
+      <li>
+        <a href="#knappar" class="nav-link">Knappar</a>
+        <ul class="nav-sub">
+          <li><a href="#knappar-standard">Standard</a></li>
+          <li><a href="#knappar-funktion">Funktion</a></li>
+          <li><a href="#knappar-positiv">Positiv</a></li>
+          <li><a href="#knappar-negativ">Negativ</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#tabeller" class="nav-link">Tabeller</a>
+        <ul class="nav-sub">
+          <li><a href="#tabell-lista">Listvy</a></li>
+          <li><a href="#tabell-kolumner">Kolumnvy</a></li>
+        </ul>
+      </li>
+      <li><a href="#navigation" class="nav-link">Navigation</a></li>
+      <li><a href="#meddelanden" class="nav-link">Meddelanden</a></li>
+      <li><a href="#laddning" class="nav-link">Laddningsindikator</a></li>
+      <li><a href="#paneler" class="nav-link">Paneler</a></li>
+      <li><a href="#formular" class="nav-link">Formulär</a></li>
+    </ul>
+  </nav>
+  <main class="main-content">
+    <header class="page-hero">
+      <h1 class="hero-title">Wigell Styleguide</h1>
+      <p class="hero-desc">
+        Denna styleguide beskriver Wigellkoncernens visuella identitet för webb.
+        Den är avsedd för utvecklare och designers som bygger eller underhåller
+        Wigells digitala produkter. Följ riktlinjerna för att säkerställa ett
+        konsekvent och tillgängligt användargränssnitt.
+      </p>
+    </header>
+    <section id="typografi" class="section">
+      <h2 class="section-title">Typografi</h2>
+      <p class="section-desc">
+        Wigell använder <strong>Syne</strong> för rubriker och <strong>DM Sans</strong>
+        för brödtext. Rubrikerna är feta och tydliga medan brödtexten prioriterar läsbarhet.
+      </p>
+
+      <div class="component-block">
+        <div class="component-preview">
+          <h1>Rubrik H1 – Sidtitel</h1>
+          <h2>Rubrik H2 – Sektionsrubrik</h2>
+          <h3>Rubrik H3 – Underrubrik</h3>
+          <h4>Rubrik H4 – Komponentrubrik</h4>
+          <p class="body-text">
+            Brödtext – DM Sans 400. Den här texten representerar normalt textinnehåll
+            på Wigells webbplatser. Fokus ligger på läsbarhet med god radlängd och
+            radavstånd. Använd inte fet stil i löpande text om det inte är absolut nödvändigt.
+          </p>
+        </div>
+        <div class="code-block">
+          <div class="code-header">
+            <span>HTML</span>
+            <button class="copy-btn" onclick="copyCode(this)">Kopiera</button>
+          </div>
+          <pre><code>&lt;h1&gt;Rubrik H1 – Sidtitel&lt;/h1&gt;
+              &lt;h2&gt;Rubrik H2 – Sektionsrubrik&lt;/h2&gt;
+              &lt;h3&gt;Rubrik H3 – Underrubrik&lt;/h3&gt;
+              &lt;h4&gt;Rubrik H4 – Komponentrubrik&lt;/h4&gt;
+              &lt;p&gt;Brödtext – DM Sans 400...&lt;/p&gt;</code></pre>
+        </div>
+      </div>
+    </section>
+    <section id="farger" class="section">
+      <h2 class="section-title">Färgschema</h2>
+      <p class="section-desc">
+        Wigells färgpalett är baserad på en primär mellanblå och en cyan accent.
+        Använd alltid CSS-variablerna (se kodexempel) så att uppdateringar av
+        paletten slår igenom i hela produkten.
+      </p>
+
+      <div class="component-block">
+        <div class="component-preview">
+          <div class="color-grid">
+            <div class="color-card">
+              <div class="color-swatch" style="background: var(--color-primary)"></div>
+              <strong>Primär</strong>
+              <code>#2d5fa6</code>
+              <span>Knappar, länkar, aktiva element</span>
+            </div>
+            <div class="color-card">
+              <div class="color-swatch" style="background: var(--color-accent)"></div>
+              <strong>Accent</strong>
+              <code>#00b4d8</code>
+              <span>Highlights, hover, ikoner</span>
+            </div>
+            <div class="color-card">
+              <div class="color-swatch" style="background: var(--color-success)"></div>
+              <strong>Positiv</strong>
+              <code>#2daa6e</code>
+              <span>Bekräftelse, sparat, OK</span>
+            </div>
+            <div class="color-card">
+              <div class="color-swatch" style="background: var(--color-danger)"></div>
+              <strong>Negativ</strong>
+              <code>#e0443a</code>
+              <span>Fel, radera, avbryt</span>
+            </div>
+            <div class="color-card">
+              <div class="color-swatch" style="background: var(--color-warning)"></div>
+              <strong>Varning</strong>
+              <code>#f4a030</code>
+              <span>Varningar, uppmärksamhet</span>
+            </div>
+            <div class="color-card">
+              <div class="color-swatch" style="background: var(--color-bg); border: 1px solid var(--color-border)"></div>
+              <strong>Bakgrund</strong>
+              <code>#f8f9fb</code>
+              <span>Sidans bakgrundsfärg</span>
+            </div>
+            <div class="color-card">
+              <div class="color-swatch" style="background: var(--color-surface); border: 1px solid var(--color-border)"></div>
+              <strong>Yta</strong>
+              <code>#ffffff</code>
+              <span>Kort, paneler, formulär</span>
+            </div>
+            <div class="color-card">
+              <div class="color-swatch" style="background: var(--color-text)"></div>
+              <strong>Text</strong>
+              <code>#1e1e2e</code>
+              <span>Primär textfärg</span>
+            </div>
+          </div>
+        </div>
+        <div class="code-block">
+          <div class="code-header">
+            <span>CSS – Variabler</span>
+            <button class="copy-btn" onclick="copyCode(this)">Kopiera</button>
+          </div>
+          <pre><code>:root {
+            --color-primary:  #2d5fa6;
+            --color-accent:   #00b4d8;
+            --color-success:  #2daa6e;
+            --color-danger:   #e0443a;
+            --color-warning:  #f4a030;
+            --color-bg:       #f8f9fb;
+            --color-surface:  #ffffff;
+            --color-text:     #1e1e2e;
+            --color-muted:    #6b7280;
+            --color-border:   #dde1e9;
+            }</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="knappar" class="section">
+      <h2 class="section-title">Knappar</h2>
+      <p class="section-desc">
+        Wigell har fyra knapptyper beroende på syfte. Varje typ kommunicerar
+        intentionen bakom handlingen. Använd rätt knapptyp för rätt situation.
+      </p>
+      <h3 id="knappar-standard">Standardknapp</h3>
+      <p>Används för de flesta åtgärder utan stark positiv eller negativ konnotation.</p>
+      <div class="component-block">
+        <div class="component-preview btn-row">
+          <button class="btn btn-primary">Primär knapp</button>
+          <button class="btn btn-secondary">Sekundär knapp</button>
+          <button class="btn btn-outline">Outline knapp</button>
+          <button class="btn btn-primary" disabled>Inaktiv</button>
+        </div>
+        <div class="code-block">
+          <div class="code-header"><span>HTML</span><button class="copy-btn" onclick="copyCode(this)">Kopiera</button></div>
+          <pre><code>&lt;button class="btn btn-primary"&gt;Primär knapp&lt;/button&gt;
+                    &lt;button class="btn btn-secondary"&gt;Sekundär knapp&lt;/button&gt;
+                    &lt;button class="btn btn-outline"&gt;Outline knapp&lt;/button&gt;
+                    &lt;button class="btn btn-primary" disabled&gt;Inaktiv&lt;/button&gt;</code></pre>
+        </div>
+      </div>
+      <h3 id="knappar-funktion">Funktionsknapp</h3>
+      <p>Används för specifika funktioner som skriva ut, exportera, dela. Kombineras gärna med en ikon.</p>
+      <div class="component-block">
+        <div class="component-preview btn-row">
+          <button class="btn btn-func">&#128438; Skriv ut</button>
+          <button class="btn btn-func">&#8595; Exportera</button>
+          <button class="btn btn-func">&#128279; Dela</button>
+        </div>
+        <div class="code-block">
+          <div class="code-header"><span>HTML</span><button class="copy-btn" onclick="copyCode(this)">Kopiera</button></div>
+          <pre><code>&lt;button class="btn btn-func"&gt;🖨 Skriv ut&lt;/button&gt;
+                    &lt;button class="btn btn-func"&gt;↓ Exportera&lt;/button&gt;
+                    &lt;button class="btn btn-func"&gt;🔗 Dela&lt;/button&gt;</code></pre>
+        </div>
+      </div>
+      <h3 id="knappar-positiv">Positiv knapp</h3>
+      <p>Används för bekräftande åtgärder: spara, skapa, godkänn, OK.</p>
+      <div class="component-block">
+        <div class="component-preview btn-row">
+          <button class="btn btn-success">&#10003; Spara</button>
+          <button class="btn btn-success">Skapa nytt</button>
+          <button class="btn btn-success">OK</button>
+        </div>
+        <div class="code-block">
+          <div class="code-header"><span>HTML</span><button class="copy-btn" onclick="copyCode(this)">Kopiera</button></div>
+          <pre><code>&lt;button class="btn btn-success"&gt;✓ Spara&lt;/button&gt;
+                    &lt;button class="btn btn-success"&gt;Skapa nytt&lt;/button&gt;
+                    &lt;button class="btn btn-success"&gt;OK&lt;/button&gt;</code></pre>
+        </div>
+      </div>
+      <h3 id="knappar-negativ">Negativ knapp</h3>
+      <p>Används för destruktiva åtgärder: avbryt, stäng, ta bort. Placeras alltid sekundärt i UI.</p>
+      <div class="component-block">
+        <div class="component-preview btn-row">
+          <button class="btn btn-danger">Ta bort</button>
+          <button class="btn btn-danger-outline">Avbryt</button>
+          <button class="btn btn-danger-outline">Stäng</button>
+        </div>
+        <div class="code-block">
+          <div class="code-header"><span>HTML</span><button class="copy-btn" onclick="copyCode(this)">Kopiera</button></div>
+          <pre><code>&lt;button class="btn btn-danger"&gt;Ta bort&lt;/button&gt;
+                    &lt;button class="btn btn-danger-outline"&gt;Avbryt&lt;/button&gt;
+                    &lt;button class="btn btn-danger-outline"&gt;Stäng&lt;/button&gt;</code></pre>
+        </div>
+      </div>
+    </section>
+    <section id="tabeller" class="section">
+      <h2 class="section-title">Tabeller</h2>
+      <p class="section-desc">
+        Wigell använder två tabellvarianter: en optimerad för längre listor och
+        en för dataintensiva vyer med många kolumner.
+      </p>
+
+      
+      <h3 id="tabell-lista">Listvy – färre kolumner, många rader</h3>
+      <div class="component-block">
+        <div class="component-preview">
+          <table class="table table-list">
+            <thead>
+              <tr>
+                <th>Namn</th>
+                <th>Roll</th>
+                <th>Avdelning</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Anna Lindqvist</td>
+                <td>Frontendutvecklare</td>
+                <td>Webb</td>
+                <td><span class="badge badge-success">Aktiv</span></td>
+              </tr>
+              <tr>
+                <td>Marcus Berg</td>
+                <td>UX Designer</td>
+                <td>Design</td>
+                <td><span class="badge badge-success">Aktiv</span></td>
+              </tr>
+              <tr>
+                <td>Sofia Ek</td>
+                <td>Backendutvecklare</td>
+                <td>Webb</td>
+                <td><span class="badge badge-warning">Tjänstledig</span></td>
+              </tr>
+              <tr>
+                <td>Jonas Karlsson</td>
+                <td>Projektledare</td>
+                <td>Ledning</td>
+                <td><span class="badge badge-danger">Inaktiv</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="code-block">
+          <div class="code-header"><span>HTML</span><button class="copy-btn" onclick="copyCode(this)">Kopiera</button></div>
+          <pre><code>&lt;table class="table table-list"&gt;
+                    &lt;thead&gt;
+                        &lt;tr&gt;
+                        &lt;th&gt;Namn&lt;/th&gt;
+                        &lt;th&gt;Roll&lt;/th&gt;
+                        &lt;th&gt;Status&lt;/th&gt;
+                        &lt;/tr&gt;
+                    &lt;/thead&gt;
+                    &lt;tbody&gt;
+                        &lt;tr&gt;
+                        &lt;td&gt;Anna Lindqvist&lt;/td&gt;
+                        &lt;td&gt;Frontendutvecklare&lt;/td&gt;
+                        &lt;td&gt;&lt;span class="badge badge-success"&gt;Aktiv&lt;/span&gt;&lt;/td&gt;
+                        &lt;/tr&gt;
+                    &lt;/tbody&gt;
+                    &lt;/table&gt;</code></pre>
+        </div>
+      </div>
+
+      <h3 id="tabell-kolumner">Kolumnvy – många kolumner, kompakt data</h3>
+      <div class="component-block">
+        <div class="component-preview table-scroll">
+          <table class="table table-dense">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Produkt</th>
+                <th>Kategori</th>
+                <th>Pris</th>
+                <th>Lager</th>
+                <th>Sälj/mån</th>
+                <th>Rating</th>
+                <th>Uppdaterad</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>#1042</td>
+                <td>Wigell Pro X</td>
+                <td>Hårdvara</td>
+                <td>2 499 kr</td>
+                <td>84</td>
+                <td>120</td>
+                <td>4.7</td>
+                <td>2024-11-01</td>
+              </tr>
+              <tr>
+                <td>#1043</td>
+                <td>Wigell Air S</td>
+                <td>Mjukvara</td>
+                <td>899 kr</td>
+                <td>–</td>
+                <td>340</td>
+                <td>4.9</td>
+                <td>2024-10-28</td>
+              </tr>
+              <tr>
+                <td>#1044</td>
+                <td>Wigell Hub</td>
+                <td>Tillbehör</td>
+                <td>349 kr</td>
+                <td>210</td>
+                <td>55</td>
+                <td>4.2</td>
+                <td>2024-10-15</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="code-block">
+          <div class="code-header"><span>HTML</span><button class="copy-btn" onclick="copyCode(this)">Kopiera</button></div>
+          <pre><code>&lt;!-- Lägg i en div med class="table-scroll" för horisontell scroll --&gt;
+                    &lt;div class="table-scroll"&gt;
+                    &lt;table class="table table-dense"&gt;
+                        &lt;thead&gt;...&lt;/thead&gt;
+                        &lt;tbody&gt;...&lt;/tbody&gt;
+                    &lt;/table&gt;
+                    &lt;/div&gt;</code></pre>
+        </div>
+      </div>
+    </section>
+
+
+    <section id="navigation" class="section">
+      <h2 class="section-title">Navigation</h2>
+      <p class="section-desc">
+        Wigells primära navigation är en horisontell topbar med stöd för
+        dropdown-undermenyer. På mobil kollapsar den till en hamburger-meny.
+        Sidebaren i denna styleguide är ett exempel på sekundär navigation.
+      </p>
+
+      <div class="component-block">
+        <div class="component-preview nav-preview-wrap">
+          
+          <nav class="demo-nav">
+            <div class="demo-nav-logo">Wigell</div>
+            <ul class="demo-nav-list">
+              <li><a href="#" class="demo-nav-link demo-active">Start</a></li>
+              <li class="demo-has-sub">
+                <a href="#" class="demo-nav-link">Produkter &#9662;</a>
+                <ul class="demo-dropdown">
+                  <li><a href="#">Wigell Pro X</a></li>
+                  <li><a href="#">Wigell Air S</a></li>
+                  <li><a href="#">Wigell Hub</a></li>
+                </ul>
+              </li>
+              <li class="demo-has-sub">
+                <a href="#" class="demo-nav-link">Om oss &#9662;</a>
+                <ul class="demo-dropdown">
+                  <li><a href="#">Vår historia</a></li>
+                  <li><a href="#">Karriär</a></li>
+                </ul>
+              </li>
+              <li><a href="#" class="demo-nav-link">Kontakt</a></li>
+            </ul>
+          </nav>
+        </div>
+        <div class="code-block">
+          <div class="code-header"><span>HTML</span><button class="copy-btn" onclick="copyCode(this)">Kopiera</button></div>
+          <pre><code>&lt;nav class="demo-nav"&gt;
+              &lt;div class="demo-nav-logo"&gt;Wigell&lt;/div&gt;
+              &lt;ul class="demo-nav-list"&gt;
+                &lt;li&gt;&lt;a href="#" class="demo-nav-link demo-active"&gt;Start&lt;/a&gt;&lt;/li&gt;
+                &lt;li class="demo-has-sub"&gt;
+                  &lt;a href="#" class="demo-nav-link"&gt;Produkter ▾&lt;/a&gt;
+                  &lt;ul class="demo-dropdown"&gt;
+                    &lt;li&gt;&lt;a href="#"&gt;Wigell Pro X&lt;/a&gt;&lt;/li&gt;
+                    &lt;li&gt;&lt;a href="#"&gt;Wigell Air S&lt;/a&gt;&lt;/li&gt;
+                  &lt;/ul&gt;
+                &lt;/li&gt;
+              &lt;/ul&gt;
+            &lt;/nav&gt;
+          </code></pre>
+        </div>
+      </div>
+    </section>
+    <section id="meddelanden" class="section">
+      <h2 class="section-title">Meddelanden &amp; Varningar</h2>
+      <p class="section-desc">
+        Meddelanden informerar användaren om resultatet av en åtgärd eller
+        ett systemtillstånd. De visas längst upp på sidan eller inuti ett formulär.
+      </p>
+
+      <div class="component-block">
+        <div class="component-preview msgs-preview">
+          <div class="alert alert-success">
+            <strong>&#10003; Klart!</strong> Dina ändringar har sparats.
+          </div>
+          <div class="alert alert-info">
+            <strong>&#9432; Info:</strong> En ny version av systemet är tillgänglig.
+          </div>
+          <div class="alert alert-warning">
+            <strong>&#9888; Varning:</strong> Din session löper ut om 5 minuter.
+          </div>
+          <div class="alert alert-danger">
+            <strong>&#10005; Fel:</strong> Något gick fel. Försök igen senare.
+          </div>
+        </div>
+        <div class="code-block">
+          <div class="code-header"><span>HTML</span><button class="copy-btn" onclick="copyCode(this)">Kopiera</button></div>
+          <pre><code>&lt;div class="alert alert-success"&gt;
+          &lt;strong&gt;✓ Klart!&lt;/strong&gt; Dina ändringar har sparats.
+          &lt;/div&gt;
+
+          &lt;div class="alert alert-info"&gt;
+          &lt;strong&gt;ℹ Info:&lt;/strong&gt; En ny version är tillgänglig.
+          &lt;/div&gt;
+
+          &lt;div class="alert alert-warning"&gt;
+          &lt;strong&gt;⚠ Varning:&lt;/strong&gt; Din session löper ut.
+          &lt;/div&gt;
+
+          &lt;div class="alert alert-danger"&gt;
+            &lt;strong&gt;✕ Fel:&lt;/strong&gt; Något gick fel.
+          &lt;/div&gt;</code></pre>
+        </div>
+      </div>
+    </section>
+    <section id="laddning" class="section">
+      <h2 class="section-title">Laddningsindikator</h2>
+      <p class="section-desc">
+        Använd laddningsindikatorer när systemet behandlar en förfrågan och
+        användaren behöver vänta. Välj spinner för kortare väntetider och
+        progressbar för mätbara processer.
+      </p>
+
+      <div class="component-block">
+        <div class="component-preview loaders-preview">
+          <div class="loader-demo">
+            <div class="spinner"></div>
+            <span>Laddar...</span>
+          </div>
+          <div class="loader-demo">
+            <div class="dots-loader">
+              <span></span><span></span><span></span>
+            </div>
+            <span>Hämtar data...</span>
+          </div>
+          <div class="loader-demo loader-demo-bar">
+            <label>Laddar upp fil...</label>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 65%">65%</div>
+            </div>
+          </div>
+        </div>
+        <div class="code-block">
+          <div class="code-header"><span>HTML + CSS</span><button class="copy-btn" onclick="copyCode(this)">Kopiera</button></div>
+          <pre><code>&lt;!-- Spinner --&gt;
+          &lt;div class="spinner"&gt;&lt;/div&gt;
+
+          &lt;!-- Pulsande prickar --&gt;
+          &lt;div class="dots-loader"&gt;
+          &lt;span&gt;&lt;/span&gt;
+          &lt;span&gt;&lt;/span&gt;
+          &lt;span&gt;&lt;/span&gt;
+          &lt;/div&gt;
+
+          &lt;!-- Progressbar --&gt;
+          &lt;div class="progress-bar"&gt;
+            &lt;div class="progress-fill" style="width: 65%"&gt;65%&lt;/div&gt;
+          &lt;/div&gt;
+          </code></pre>
+        </div>
+      </div>
+    </section>
+    <section id="paneler" class="section">
+      <h2 class="section-title">Paneler</h2>
+      <p class="section-desc">
+        Paneler grupperar relaterat innehåll. Färgen signalerar innebörden:
+        grön för positiv information, neutral för generellt innehåll och
+        röd för varningar eller fel.
+      </p>
+
+      <div class="component-block">
+        <div class="component-preview panels-preview">
+          <div class="panel panel-success">
+            <h4>&#10003; Positiv panel</h4>
+            <p>Betalningen gick igenom. Ditt konto har krediterats med 500 kr.</p>
+          </div>
+          <div class="panel panel-neutral">
+            <h4>&#9432; Neutral panel</h4>
+            <p>Systemet underhålls nästa helg. Tjänsten kan vara otillgänglig lördag kl 02–06.</p>
+          </div>
+          <div class="panel panel-danger">
+            <h4>&#10005; Negativ panel</h4>
+            <p>Ditt konto är låst på grund av för många misslyckade inloggningsförsök.</p>
+          </div>
+        </div>
+        <div class="code-block">
+          <div class="code-header"><span>HTML</span><button class="copy-btn" onclick="copyCode(this)">Kopiera</button></div>
+          <pre><code>&lt;div class="panel panel-success"&gt;
+            &lt;h4&gt;✓ Positiv panel&lt;/h4&gt;
+            &lt;p&gt;Betalningen gick igenom.&lt;/p&gt;
+            &lt;/div&gt;
+
+            &lt;div class="panel panel-neutral"&gt;
+            &lt;h4&gt;ℹ Neutral panel&lt;/h4&gt;
+            &lt;p&gt;Systemet underhålls nästa helg.&lt;/p&gt;
+            &lt;/div&gt;
+
+            &lt;div class="panel panel-danger"&gt;
+            &lt;h4&gt;✕ Negativ panel&lt;/h4&gt;
+            &lt;p&gt;Ditt konto är låst.&lt;/p&gt;
+            &lt;/div&gt;</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="formular" class="section">
+      <h2 class="section-title">Formulär</h2>
+      <p class="section-desc">
+        Formulärelement ska alltid ha synliga etiketter. Fält markeras med
+        rött vid fel och grönt vid godkänd validering. Gruppera relaterade
+        fält med ett <code>&lt;fieldset&gt;</code>.
+      </p>
+
+      <div class="component-block">
+        <div class="component-preview">
+          <form class="demo-form" onsubmit="return false;">
+            <div class="form-group">
+              <label for="fname">Förnamn</label>
+              <input type="text" id="fname" class="form-input" placeholder="Anna" />
+            </div>
+            <div class="form-group">
+              <label for="email">E-postadress</label>
+              <input type="email" id="email" class="form-input form-input-error" value="anna@" />
+              <span class="form-hint form-hint-error">Ange en giltig e-postadress.</span>
+            </div>
+            <div class="form-group">
+              <label for="pass">Lösenord</label>
+              <input type="password" id="pass" class="form-input form-input-success" value="hemligt123" />
+              <span class="form-hint form-hint-success">Lösenordet uppfyller kraven.</span>
+            </div>
+            <div class="form-group">
+              <label for="msg">Meddelande</label>
+              <textarea id="msg" class="form-input form-textarea" placeholder="Skriv ditt meddelande här..."></textarea>
+            </div>
+            <div class="form-group">
+              <label for="dept">Avdelning</label>
+              <select id="dept" class="form-input form-select">
+                <option>Webb</option>
+                <option>Design</option>
+                <option>Ledning</option>
+              </select>
+            </div>
+            <fieldset class="form-fieldset">
+              <legend>Kontaktmetod</legend>
+              <label class="form-radio">
+                <input type="radio" name="contact" checked /> E-post
+              </label>
+              <label class="form-radio">
+                <input type="radio" name="contact" /> Telefon
+              </label>
+              <label class="form-radio">
+                <input type="radio" name="contact" /> SMS
+              </label>
+            </fieldset>
+            <fieldset class="form-fieldset">
+              <legend>Nyhetsbrev</legend>
+              <label class="form-checkbox">
+                <input type="checkbox" checked /> Produktnyheter
+              </label>
+              <label class="form-checkbox">
+                <input type="checkbox" /> Erbjudanden
+              </label>
+            </fieldset>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-success">&#10003; Skicka</button>
+              <button type="reset" class="btn btn-danger-outline">Avbryt</button>
+            </div>
+          </form>
+        </div>
+        <div class="code-block">
+          <div class="code-header"><span>HTML</span><button class="copy-btn" onclick="copyCode(this)">Kopiera</button></div>
+          <pre><code>&lt;form class="demo-form"&gt;
+            &lt;div class="form-group"&gt;
+            &lt;label for="fname"&gt;Förnamn&lt;/label&gt;
+            &lt;input type="text" id="fname" class="form-input" /&gt;
+            &lt;/div&gt;
+
+            &lt;!-- Fält med felstatus --&gt;
+            &lt;div class="form-group"&gt;
+            &lt;label for="email"&gt;E-post&lt;/label&gt;
+            &lt;input type="email" id="email" class="form-input form-input-error" /&gt;
+            &lt;span class="form-hint form-hint-error"&gt;Ogiltig e-post.&lt;/span&gt;
+            &lt;/div&gt;
+
+            &lt;!-- Radioknapp --&gt;
+            &lt;fieldset class="form-fieldset"&gt;
+            &lt;legend&gt;Kontaktmetod&lt;/legend&gt;
+            &lt;label class="form-radio"&gt;
+            &lt;input type="radio" name="c" /&gt; E-post
+            &lt;/label&gt;
+            &lt;/fieldset&gt;
+
+            &lt;!-- Checkbox --&gt;
+            &lt;fieldset class="form-fieldset"&gt;
+            &lt;legend&gt;Nyhetsbrev&lt;/legend&gt;
+            &lt;label class="form-checkbox"&gt;
+            &lt;input type="checkbox" /&gt; Produktnyheter
+            &lt;/label&gt;
+            &lt;/fieldset&gt;
+
+            &lt;div class="form-actions"&gt;
+            &lt;button class="btn btn-success"&gt;Skicka&lt;/button&gt;
+            &lt;button class="btn btn-danger-outline"&gt;Avbryt&lt;/button&gt;
+            &lt;/div&gt;
+            &lt;/form&gt;
+          </code></pre>
+        </div>
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      <p>Wigellkoncernen Styleguide &copy; 2025 – Webbavdelningen</p>
+    </footer>
+
+  </main>
+
+  <script src="java.js"></script>
+
+</body>
+</html>
